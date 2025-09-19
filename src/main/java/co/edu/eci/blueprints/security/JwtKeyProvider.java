@@ -14,7 +14,7 @@ public class JwtKeyProvider {
             KeyPairGenerator kpg = KeyPairGenerator.getInstance("RSA");
             kpg.initialize(2048);
             this.keyPair = kpg.generateKeyPair();
-        } catch (Exception e) {
+        } catch (java.security.NoSuchAlgorithmException e) {
             throw new IllegalStateException("No se pudo generar llave RSA", e);
         }
     }

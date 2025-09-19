@@ -1,12 +1,28 @@
+@host = http://localhost:8080
+@username = student
+@password = student123
+@access_token = 
+
 ### Login (obtener token)
-POST http://localhost:8080/auth/login
+POST {{host}}/auth/login
 Content-Type: application/json
 
 {
-  "username": "student",
-  "password": "student123"
+  "username": "{{username}}",
+  "password": "{{password}}"
 }
 
+> {% client.global.set("access_token", response.body.access_token); %}
+
 ### Listar blueprints (usar token)
-GET http://localhost:8080/api/blueprints
+GET {{host}}/api/blueprints
 Authorization: Bearer {{access_token}}
+
+### Crear blueprint (scope write requerido)
+POST {{host}}/api/blueprints
+Authorization: Bearer {{access_token}}
+Content-Type: application/json
+
+{
+  "name": "Plano generado"
+}
